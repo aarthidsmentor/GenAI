@@ -1,0 +1,35 @@
+1. What is an LLM?
+Simple definition: A giant "next-word predictor" trained on massive amounts of text.
+Key point: It doesn't search a database for answers—it guesses the best next word based on patterns it learned.
+Example: If you type "The sky is...", it predicts "blue" because it has seen that pattern millions of times.
+
+2. Tokenization (Turning Text into Numbers)
+Simple definition: Computers only read numbers, so LLMs chop text into small pieces called tokens and assign each a number ID.
+Analogy: Breaking a sentence into Lego bricks.
+Example: "Unbelievable" → [un] [believ] [able] → [348, 1290, 412]
+
+3. Embeddings (Understanding Meaning)
+Simple definition: Turning each token ID into a list of numbers (a vector) that maps out its meaning.
+Analogy: A giant 3D map where similar ideas live in the same neighborhood.
+Example: "Dog" and "Cat" sit right next to each other on the map, while "Toaster" is far away. This lets the AI do math with ideas:King - Man + Woman ≈ Queen
+
+4. Transformer & Self-Attention (Understanding Context)
+Simple definition: Older AI read one word at a time and forgot the start of the sentence. Transformers use self-attention to read the entire sentence at once and connect related words.
+Analogy: Highlighting clues in a sentence to figure out what a tricky word means.
+Example: "The bank was steep because it was next to the river."
+
+Self-attention links bank to river so the AI knows it means land, not a place with money.
+
+5. How It Learns (Two Stages of Training)
+Pre-training (Learning the language): The AI plays "fill in the blank" trillions of times using books, websites, and code. It learns grammar and facts, but only knows how to finish sentences.
+Fine-Tuning & RLHF (Learning to be helpful): Humans show it good Q&A examples and grade its answers (Reinforcement Learning from Human Feedback). This turns a text-completer into a polite, helpful assistant.
+
+6. Inference & Temperature (Generating Your Answer)
+Simple definition: The AI calculates the odds for every possible next word, picks one, adds it to the sentence, and repeats the loop.
+Temperature (The Creativity Dial):
+Low temperature: Picks the safest, most predictable word (best for math, facts, and code).
+High temperature: Takes more risks for variety (best for stories and brainstorming).
+
+7. Two Important Limitations
+Hallucinations: Because it predicts likely text rather than checking facts, it can sometimes invent false information with total confidence.
+Context Window: The AI's "short-term memory." It can only pay attention to a limited number of tokens at once—if a chat gets too long, it starts forgetting the beginning.
